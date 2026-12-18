@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { @apply bg-slate-50 text-slate-700 antialiased dark:bg-[#0b0f19] dark:text-slate-300; font-family: var(--font-sans); }
+::selection { background: rgba(99, 102, 241, .35); }
+
+.gradient-text { @apply bg-gradient-to-r from-brand-500 via-violet-500 to-cyan-500 bg-clip-text text-transparent; }
+.card { @apply rounded-2xl border border-slate-200 bg-white/70 backdrop-blur transition dark:border-white/10 dark:bg-white/[0.03]; }
+.card-hover { @apply hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-500/10; }
+.chip { @apply inline-flex items-center rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300; }
+.btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 bg-brand-600 text-white shadow-lg shadow-brand-600/25 hover:bg-brand-500; }
+.btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 border border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/5; }
+
+@media print {
+  nav, .no-print { display: none !important; }
+  body { background: white; color: black; }
+}
